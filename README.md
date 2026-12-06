@@ -1,6 +1,9 @@
 # FLY BY HIRE
 Open source co-op focused flight arcade combat game :D
 
+!!This game will not be able to be edited in Godot vanilla!!
+The Reginleif game engine (a fork of Godot I made) is made for this! When in doubt, compile the latest Reginleif source instead of Godot!
+
 ## Licensing caveats ahead!!
 
 ### Source Code
