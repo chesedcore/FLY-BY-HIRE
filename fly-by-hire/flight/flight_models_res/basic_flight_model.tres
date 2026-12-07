@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FlightModel" format=3 uid="uid://crtep8ovnchv2"]
+
+[ext_resource type="Script" uid="uid://garrn7yxtwjj" path="res://flight/flight_model.gd" id="1_vle6e"]
+
+[resource]
+script = ExtResource("1_vle6e")
+metadata/_custom_type_script = "uid://garrn7yxtwjj"

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bjmosf1gta4xx"]
+
+[ext_resource type="Script" uid="uid://dlcej282vohna" path="res://flight/plane.gd" id="2_dvpqg"]
+[ext_resource type="Script" uid="uid://garrn7yxtwjj" path="res://flight/flight_model.gd" id="3_w60c5"]
+[ext_resource type="PackedScene" uid="uid://uabx660n8h3a" path="res://berkut/model.tscn" id="3_wb2wu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wo3fm"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_dvpqg"]
+sky_material = SubResource("ProceduralSkyMaterial_wo3fm")
+
+[sub_resource type="Environment" id="Environment_wb2wu"]
+background_mode = 2
+sky = SubResource("Sky_dvpqg")
+glow_enabled = true
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dvpqg"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wo3fm"]
+albedo_texture = SubResource("CompressedTexture2D_dvpqg")
+uv1_scale = Vector3(200, 200, 200)
+texture_filter = 5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4cppu"]
+material = SubResource("StandardMaterial3D_wo3fm")
+size = Vector2(2000, 2000)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_wb2wu"]
+data = PackedVector3Array(1000, 0, 1000, -1000, 0, 1000, 1000, 0, -1000, -1000, 0, 1000, -1000, 0, -1000, 1000, 0, -1000)
+
+[sub_resource type="Resource" id="Resource_dvpqg"]
+script = ExtResource("3_w60c5")
+metadata/_custom_type_script = "uid://garrn7yxtwjj"
+
+[node name="World" type="Node3D" unique_id=441599183]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1479211373]
+environment = SubResource("Environment_wb2wu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1250437500]
+transform = Transform3D(-0.6875693, -0.35602742, -0.6328449, -0.5697019, -0.275872, 0.7741667, -0.45020884, 0.89282626, -0.013148398, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=132904589]
+mesh = SubResource("PlaneMesh_4cppu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=795435518]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=1760698967]
+shape = SubResource("ConcavePolygonShape3D_wb2wu")
+
+[node name="Beru-kun" parent="." unique_id=211589195 instance=ExtResource("3_wb2wu")]
+script = ExtResource("2_dvpqg")
+flight_model = SubResource("Resource_dvpqg")
+
+[node name="Camera3D" type="Camera3D" parent="Beru-kun" unique_id=1713637834]
+transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97437006, 0, 2.207, 5)
+fov = 80.0
