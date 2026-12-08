@@ -21,7 +21,7 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3t
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wo3fm"]
 albedo_texture = SubResource("CompressedTexture2D_dvpqg")
-uv1_scale = Vector3(200, 200, 200)
+uv1_scale = Vector3(300, 300, 300)
 texture_filter = 5
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_4cppu"]

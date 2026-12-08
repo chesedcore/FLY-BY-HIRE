@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/berkut.blend-bca70c595f5e6ccf0dbd4cdfa8399adb
 
 [params]
 
-nodes/root_type="CharacterBody3D"
+nodes/root_type="Node3D"
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
