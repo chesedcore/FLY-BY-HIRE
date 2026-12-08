@@ -11,4 +11,4 @@ class_name FlightModel extends Resource
 
 @export_subgroup("Brakes")
 @export var ground_brake_power := 5.0
-@export var brake_falloff = 5.0
+@export var brake_falloff := 5.0
