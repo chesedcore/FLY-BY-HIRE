@@ -66,26 +66,37 @@ func _handle_input() -> void {
 func _handle_ground_input() -> void {
 	var delta := get_physics_process_delta_time()
 	_handle_ground_thrust(delta)
+	_handle_ground_brakes(delta)
 }
 
 
 func _handle_ground_thrust(delta: float) -> void {
-	if Input.is_action_pressed(&"afterburners") {
+	if Input.is_action_pressed(&"afterburners") and not Input.is_action_pressed(&"brakes") {
 		accumulate_thrust_to_limit(delta)
 	} else {
-		decay_thrust_to_limit(delta)
+		decay_thrust_to_zero(delta, flight_model.ground_thrust_falloff)
 	}
 }
 
+func _handle_ground_brakes(delta: float) -> void {
+	if Input.is_action_pressed(&"brakes") {
+		decay_thrust_to_zero(delta, flight_model.ground_brake_power)
+		decay_speed_to_zero(delta, flight_model.ground_brake_power)
+	}
+}
 
-func decay_thrust_to_limit(delta: float) -> void {
-	var thrust_lost_this_tick := delta * flight_model.ground_thrust_falloff
+func decay_thrust_to_zero(delta: float, decay_amount: float) -> void {
+	var thrust_lost_this_tick := delta * decay_amount
 	current_forward_thrust = maxf(
 		current_forward_thrust - thrust_lost_this_tick,
 		0
 	)
 }
 
+func decay_speed_to_zero(delta: float, decay_amount: float) -> void {
+	var speed_lost_this_tick := delta * decay_amount
+	velocity = velocity.move_toward(Vector3.ZERO, speed_lost_this_tick)
+}
 
 func accumulate_thrust_to_limit(delta: float) -> void {
 	var thrust_added_this_tick := delta * flight_model.ground_thrust_accel

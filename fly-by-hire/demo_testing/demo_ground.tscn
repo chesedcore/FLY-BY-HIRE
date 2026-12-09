@@ -48,9 +48,9 @@ shadow_enabled = true
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=132904589]
 mesh = SubResource("PlaneMesh_4cppu")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=795435518]
+[node name="Groundbox" type="StaticBody3D" parent="Ground" unique_id=795435518]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=1760698967]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/Groundbox" unique_id=1760698967]
 shape = SubResource("ConcavePolygonShape3D_wb2wu")
 
 [node name="Beru-kun" parent="." unique_id=211589195 instance=ExtResource("3_wb2wu")]
@@ -61,11 +61,12 @@ flight_model = SubResource("Resource_dvpqg")
 transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97437006, 0, 2.207, 5)
 fov = 80.0
 
-[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("beru_kun", "thrust_label", "speed_label")]
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("beru_kun", "thrust_label", "speed_label", "brake_label")]
 script = ExtResource("4_w60c5")
 beru_kun = NodePath("../Beru-kun")
 thrust_label = NodePath("ThrustLabel")
 speed_label = NodePath("SpeedLabel")
+brake_label = NodePath("BrakeLabel")
 
 [node name="ThrustLabel" type="RichTextLabel" parent="DebugUI" unique_id=770344173]
 offset_right = 40.0
@@ -84,6 +85,18 @@ offset_right = 109.0
 offset_bottom = 83.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Speed:"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BrakeLabel" type="RichTextLabel" parent="DebugUI" unique_id=347091846]
+offset_left = -1.0
+offset_top = 78.0
+offset_right = 109.0
+offset_bottom = 123.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Brakes:"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
