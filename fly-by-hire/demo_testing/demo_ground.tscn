@@ -54,6 +54,7 @@ mesh = SubResource("PlaneMesh_4cppu")
 shape = SubResource("ConcavePolygonShape3D_w60c5")
 
 [node name="Beru-kun" parent="." unique_id=211589195 instance=ExtResource("3_wb2wu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21761954, 0)
 script = ExtResource("2_dvpqg")
 flight_model = SubResource("Resource_dvpqg")
 
@@ -61,7 +62,7 @@ flight_model = SubResource("Resource_dvpqg")
 transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97437006, 0, 2.207, 5)
 fov = 80.0
 
-[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("beru_kun", "thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label")]
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("beru_kun", "thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label")]
 script = ExtResource("4_w60c5")
 beru_kun = NodePath("../Beru-kun")
 thrust_label = NodePath("ThrustLabel")
@@ -69,6 +70,7 @@ speed_label = NodePath("SpeedLabel")
 brake_label = NodePath("BrakeLabel")
 yaw_label = NodePath("YawLabel")
 pitch_label = NodePath("PitchLabel")
+angle_label = NodePath("AngleLabel")
 
 [node name="ThrustLabel" type="RichTextLabel" parent="DebugUI" unique_id=770344173]
 offset_right = 40.0
@@ -123,6 +125,18 @@ offset_right = 118.0
 offset_bottom = 202.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Pitch:"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AngleLabel" type="RichTextLabel" parent="DebugUI" unique_id=2040810788]
+offset_left = 3.0
+offset_top = 198.0
+offset_right = 118.0
+offset_bottom = 243.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Angle:"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1

@@ -50,6 +50,10 @@ func _apply_ground_model() -> void {
 	apply_ground_pitch(delta)
 	apply_ground_yaw(delta)
 	apply_thrust_and_drag(flight_model.ground_drag, delta)
+	try_detect_takeoff()
+}
+
+func try_detect_takeoff() -> void {
 }
 
 func apply_ground_pitch(delta: float) -> void {
