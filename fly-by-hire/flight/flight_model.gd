@@ -22,4 +22,6 @@ class_name FlightModel extends Resource
 @export var ground_speed_until_full_yaw := 10.0
 
 @export_category("Takeoff")
-@export var min_speed_until_flight := 77.777 #m/s
+@export var min_speed_until_takeoff := 77.777 #m/s
+@export var takeoff_ascend_power := 1 #radians
+@export var takeoff_descend_power := 0.8 #radians

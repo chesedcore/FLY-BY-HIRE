@@ -11,6 +11,7 @@ var state := State.GROUNDED
 
 var current_forward_thrust: float
 var current_yaw_rate: float
+var current_pitch_rate: float
 
 func _ready() -> void {
 	assert(flight_model, "No flight model inserted!!")
@@ -46,17 +47,24 @@ func apply_gravity(delta: float) -> void {
 
 func _apply_ground_model() -> void {
 	var delta := get_physics_process_delta_time()
-	apply_thrust_and_drag(flight_model.ground_drag, delta)
+	apply_ground_pitch(delta)
 	apply_ground_yaw(delta)
+	apply_thrust_and_drag(flight_model.ground_drag, delta)
 }
 
+func apply_ground_pitch(delta: float) -> void {
+	if forward_speed() < flight_model.min_speed_until_takeoff: return
+	var pitch_this_tick := current_pitch_rate * delta
+	rotate_object_local(Vector3.RIGHT, pitch_this_tick)
+	velocity = velocity.rotated(local_right(), pitch_this_tick)
+}
 
 func apply_ground_yaw(delta: float) -> void {
 	#no yaw if no forward motion
 	var steering_coeff := clampf(forward_speed() / flight_model.ground_speed_until_full_yaw, 0.0, 1.0)
 	var angle := -current_yaw_rate * steering_coeff * delta
-	rotate_y(angle)
-	velocity = velocity.rotated(Vector3.UP, angle)
+	rotate_object_local(Vector3.UP, angle)
+	velocity = velocity.rotated(local_up(), angle)
 }
 
 func _apply_flight_model() -> void {
@@ -81,6 +89,18 @@ func _handle_ground_input() -> void {
 	_handle_ground_thrust(delta)
 	_handle_ground_brakes(delta)
 	_handle_ground_yaw(delta)
+	_handle_ground_pitch(delta)
+}
+
+
+func _handle_ground_pitch(_delta: float) -> void {
+	if Input.is_action_pressed(&"ascend") and Input.is_action_pressed(&"descend") {
+		current_pitch_rate = 0
+	} else {
+		var ascend_axis  := Input.get_action_strength(&"ascend") * flight_model.takeoff_ascend_power
+		var descend_axis := Input.get_action_strength(&"descend")* flight_model.takeoff_descend_power
+		current_pitch_rate = ascend_axis - descend_axis
+	}
 }
 
 
