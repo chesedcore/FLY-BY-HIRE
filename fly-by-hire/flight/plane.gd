@@ -8,7 +8,9 @@ enum State {
 var state := State.GROUNDED
 @export var flight_model: FlightModel
 
+
 var current_forward_thrust: float
+var current_yaw_rate: float
 
 func _ready() -> void {
 	assert(flight_model, "No flight model inserted!!")
@@ -43,7 +45,18 @@ func apply_gravity(delta: float) -> void {
 }
 
 func _apply_ground_model() -> void {
-	apply_thrust_and_drag(flight_model.ground_drag, get_physics_process_delta_time())
+	var delta := get_physics_process_delta_time()
+	apply_thrust_and_drag(flight_model.ground_drag, delta)
+	apply_ground_yaw(delta)
+}
+
+
+func apply_ground_yaw(delta: float) -> void {
+	#no yaw if no forward motion
+	var steering_coeff := clampf(forward_speed() / flight_model.ground_speed_until_full_yaw, 0.0, 1.0)
+	var angle := -current_yaw_rate * steering_coeff * delta
+	rotate_y(angle)
+	velocity = velocity.rotated(Vector3.UP, angle)
 }
 
 func _apply_flight_model() -> void {
@@ -67,6 +80,19 @@ func _handle_ground_input() -> void {
 	var delta := get_physics_process_delta_time()
 	_handle_ground_thrust(delta)
 	_handle_ground_brakes(delta)
+	_handle_ground_yaw(delta)
+}
+
+
+func _handle_ground_yaw(delta: float) -> void {
+	var yaw_axis := Input.get_axis(&"yaw_left", &"yaw_right")
+	if is_zero_approx(yaw_axis) {
+		current_yaw_rate = move_toward(current_yaw_rate, 0, delta * flight_model.ground_yaw_falloff)
+		return
+	}
+	
+	var yaw_diff_this_tick := yaw_axis * delta * flight_model.ground_yaw_accel
+	current_yaw_rate = clampf(current_yaw_rate + yaw_diff_this_tick, -flight_model.max_ground_yaw_rate, flight_model.max_ground_yaw_rate)
 }
 
 
