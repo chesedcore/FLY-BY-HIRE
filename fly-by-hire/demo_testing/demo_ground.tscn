@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bjmosf1gta4xx"]
 
+[ext_resource type="Script" uid="uid://cc3s2y8ijxvtt" path="res://steam_multiplayer/steamworks.gd" id="1_mrhla"]
 [ext_resource type="Script" uid="uid://dlcej282vohna" path="res://flight/airplane.gd" id="2_dvpqg"]
 [ext_resource type="Script" uid="uid://garrn7yxtwjj" path="res://flight/flight_model.gd" id="3_w60c5"]
 [ext_resource type="PackedScene" uid="uid://uabx660n8h3a" path="res://berkut/model.tscn" id="3_wb2wu"]
 [ext_resource type="Script" uid="uid://dddnttt35iigb" path="res://demo_testing/debug_ui.gd" id="4_w60c5"]
-
-[ext_resource type="Script" path="res://flight/chase_camera.gd" id="5_chase"]
+[ext_resource type="Script" uid="uid://bs41p48n5rqx1" path="res://flight/chase_camera.gd" id="5_chase"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wo3fm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,6 +40,9 @@ metadata/_custom_type_script = "uid://garrn7yxtwjj"
 
 [node name="World" type="Node3D" unique_id=441599183]
 
+[node name="Steamworks" type="Node" parent="." unique_id=1053429901]
+script = ExtResource("1_mrhla")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1479211373]
 environment = SubResource("Environment_wb2wu")
 
@@ -65,8 +68,9 @@ transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97
 fov = 80.0
 script = ExtResource("5_chase")
 target = NodePath("..")
+boost_pullback = 0.5
 
-[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("beru_kun", "thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label")]
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("beru_kun", "thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label", "username_label")]
 script = ExtResource("4_w60c5")
 beru_kun = NodePath("../Beru-kun")
 thrust_label = NodePath("ThrustLabel")
@@ -75,6 +79,7 @@ brake_label = NodePath("BrakeLabel")
 yaw_label = NodePath("YawLabel")
 pitch_label = NodePath("PitchLabel")
 angle_label = NodePath("AngleLabel")
+username_label = NodePath("UsernameLabel")
 
 [node name="ThrustLabel" type="RichTextLabel" parent="DebugUI" unique_id=770344173]
 offset_right = 40.0
@@ -141,6 +146,18 @@ offset_right = 118.0
 offset_bottom = 243.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Angle:"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UsernameLabel" type="RichTextLabel" parent="DebugUI" unique_id=790593171]
+offset_left = 2.0
+offset_top = 237.0
+offset_right = 117.0
+offset_bottom = 282.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Username: "
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
