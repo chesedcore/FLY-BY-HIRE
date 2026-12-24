@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://uabx660n8h3a" path="res://berkut/model.tscn" id="3_wb2wu"]
 [ext_resource type="Script" uid="uid://dddnttt35iigb" path="res://demo_testing/debug_ui.gd" id="4_w60c5"]
 
+[ext_resource type="Script" path="res://flight/chase_camera.gd" id="5_chase"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wo3fm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -58,9 +60,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21761954, 0)
 script = ExtResource("2_dvpqg")
 flight_model = SubResource("Resource_dvpqg")
 
-[node name="Camera3D" type="Camera3D" parent="Beru-kun" unique_id=1713637834]
+[node name="Camera3D" type="Camera3D" parent="Beru-kun" unique_id=1713637834 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97437006, 0, 2.207, 5)
 fov = 80.0
+script = ExtResource("5_chase")
+target = NodePath("..")
 
 [node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("beru_kun", "thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label")]
 script = ExtResource("4_w60c5")
