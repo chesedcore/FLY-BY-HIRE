@@ -30,15 +30,21 @@ func _ready() -> void {
 }
 
 func _on_join_requested(lobby_id: int) -> void {
-	print("Tried to join lobby %d" % lobby_id)
 	clear_lobby_search_results()
 	search_button.disabled = true
+	back_button.disabled = true
+	_try_join_lobby(lobby_id)
+}
+
+func _try_join_lobby(lobby_id: int) -> void {
+	print("Tried to join lobby %d" % lobby_id)
+	Steam.joinLobby(lobby_id)
 }
 
 func _on_search_pressed() -> void {
 	Steam.addRequestLobbyListStringFilter(
 		LobbyHandler.PREFIX_DESCRIPTOR,
-		search_queries.text, 
+		search_queries.text,
 		Steam.LOBBY_COMPARISON_EQUAL
 	)
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
