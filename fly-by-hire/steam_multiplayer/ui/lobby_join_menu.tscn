@@ -10,7 +10,7 @@ script = ExtResource("2_6364i")
 [sub_resource type="Resource" id="Resource_3bdhv"]
 script = ExtResource("2_6364i")
 
-[node name="LobbyJoinMenu" type="Control" unique_id=1608252610 node_paths=PackedStringArray("result_container", "search_queries", "search_button", "back_button")]
+[node name="LobbyJoinMenu" type="Control" unique_id=1608252610 node_paths=PackedStringArray("result_container", "search_queries", "search_button", "back_button", "results")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,7 @@ result_container = NodePath("PanelContainer/MarginContainer/Content/SmoothScroll
 search_queries = NodePath("PanelContainer/MarginContainer/Content/Search/SearchQueries")
 search_button = NodePath("PanelContainer/MarginContainer/Content/Search/SearchButton")
 back_button = NodePath("PanelContainer/MarginContainer/Content/Search/BackButton")
+results = NodePath("PanelContainer/MarginContainer/Content/Results")
 metadata/_edit_lock_ = true
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=898812193]
@@ -73,6 +74,12 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 theme_override_font_sizes/font_size = 40
 text = "back"
+
+[node name="Results" type="RichTextLabel" parent="PanelContainer/MarginContainer/Content" unique_id=1755607295]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "No search results found..."
+fit_content = true
 
 [node name="SmoothScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/Content" unique_id=402239227]
 layout_mode = 2

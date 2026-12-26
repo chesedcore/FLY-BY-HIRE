@@ -1,4 +1,4 @@
-class_name SteamLobbySearchQueryUI extends PanelContainer
+class_name SteamLobbySearchResultUI extends PanelContainer
 
 var lobby_data: SteamLobbyData
 @export var lobby_name_label: RichTextLabel
@@ -8,8 +8,8 @@ var lobby_data: SteamLobbyData
 
 signal join_requested(lobby_id: int)
 
-static func from_lobby_data(data: SteamLobbyData) -> SteamLobbySearchQueryUI {
-	var this := load("res://steam_multiplayer/ui/search_result.tscn").instantiate() as SteamLobbySearchQueryUI
+static func from_lobby_data(data: SteamLobbyData) -> SteamLobbySearchResultUI {
+	var this := load("res://steam_multiplayer/ui/search_result.tscn").instantiate() as SteamLobbySearchResultUI
 	this.lobby_data = data
 	return this
 }

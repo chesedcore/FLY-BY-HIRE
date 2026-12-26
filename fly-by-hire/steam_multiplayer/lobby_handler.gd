@@ -1,6 +1,7 @@
 class_name LobbyHandler extends Control
 
 const PREFIX_DESCRIPTOR = "FBH_TEST_LOBBY_NAME"
+const USERNAME_KEY = "USERNAME_KEY"
 
 signal lobby_joined(id: int)
 
@@ -33,6 +34,12 @@ func _on_lobby_created(connection_status: Steam.Result, lobby_id: int) -> void {
 	
 	if not Steam.setLobbyData(lobby_id, PREFIX_DESCRIPTOR, created_lobby_params.lobby_name) {
 		printerr("Failed to set the lobby name: " + created_lobby_params.lobby_name)
+		return
+	}
+	
+	var username := Steam.getPersonaName()
+	if not Steam.setLobbyData(lobby_id, USERNAME_KEY, username) {
+		printerr("Failed to set the lobby host username: " + username)
 		return
 	}
 	
