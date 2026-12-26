@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://cywx68j4bqmld"]
+
+[ext_resource type="Script" uid="uid://il8qkmx6pkq1" path="res://steam_multiplayer/ui/host_lobby_menu.gd" id="1_mx70g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hfq0q"]
+bg_color = Color(0.037500024, 0.037500024, 0.037500024, 1)
+
+[node name="HostLobby" type="PanelContainer" unique_id=668136599 node_paths=PackedStringArray("max_players_input", "visibility_option", "lobby_name_input", "host_button", "close_button")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -803.0
+offset_top = -335.0
+offset_right = 803.0
+offset_bottom = 335.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_hfq0q")
+script = ExtResource("1_mx70g")
+max_players_input = NodePath("Yes/Content/MaxPlayers/HBoxContainer/MaxPlayersInput")
+visibility_option = NodePath("Yes/Content/Visibility/HBoxContainer/VisibilityOption")
+lobby_name_input = NodePath("Yes/Content/Name/HBoxContainer/LobbyNameInput")
+host_button = NodePath("Control/HostButton")
+close_button = NodePath("Control/CloseButton")
+metadata/_edit_lock_ = true
+
+[node name="Yes" type="VBoxContainer" parent="." unique_id=1283768799]
+layout_mode = 2
+
+[node name="Title" type="RichTextLabel" parent="Yes" unique_id=2095183217]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 42
+text = "Host Lobby"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Content" type="VBoxContainer" parent="Yes" unique_id=1564289163]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MaxPlayers" type="HBoxContainer" parent="Yes/Content" unique_id=467795199]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="MaxPlayersText" type="RichTextLabel" parent="Yes/Content/MaxPlayers" unique_id=1863659892]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 50
+text = "Max players"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Yes/Content/MaxPlayers" unique_id=674228295]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Dummy" type="Control" parent="Yes/Content/MaxPlayers/HBoxContainer" unique_id=1648125432]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MaxPlayersInput" type="LineEdit" parent="Yes/Content/MaxPlayers/HBoxContainer" unique_id=830174458]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "4"
+alignment = 1
+
+[node name="Dummy2" type="Control" parent="Yes/Content/MaxPlayers/HBoxContainer" unique_id=2085199759]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Visibility" type="HBoxContainer" parent="Yes/Content" unique_id=1794428445]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="VisbilityText" type="RichTextLabel" parent="Yes/Content/Visibility" unique_id=999514401]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 50
+text = "Visibility"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Yes/Content/Visibility" unique_id=169891924]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Dummy" type="Control" parent="Yes/Content/Visibility/HBoxContainer" unique_id=513952258]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VisibilityOption" type="OptionButton" parent="Yes/Content/Visibility/HBoxContainer" unique_id=97371219]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+alignment = 1
+selected = 0
+allow_reselect = true
+item_count = 4
+popup/item_0/text = "Private"
+popup/item_0/id = 0
+popup/item_1/text = "Friends Only"
+popup/item_1/id = 1
+popup/item_2/text = "Public"
+popup/item_2/id = 2
+popup/item_3/text = "Invisible"
+popup/item_3/id = 3
+
+[node name="Dummy2" type="Control" parent="Yes/Content/Visibility/HBoxContainer" unique_id=542794933]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="HBoxContainer" parent="Yes/Content" unique_id=1337501862]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="NameText" type="RichTextLabel" parent="Yes/Content/Name" unique_id=1484066426]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 50
+text = "Name"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Yes/Content/Name" unique_id=166798560]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Dummy" type="Control" parent="Yes/Content/Name/HBoxContainer" unique_id=1867469987]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LobbyNameInput" type="LineEdit" parent="Yes/Content/Name/HBoxContainer" unique_id=635809537]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+placeholder_text = "name..."
+alignment = 1
+expand_to_text_length = true
+
+[node name="Dummy2" type="Control" parent="Yes/Content/Name/HBoxContainer" unique_id=522777041]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="." unique_id=316015064]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HostButton" type="Button" parent="Control" unique_id=589052923]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 439.0
+offset_right = 628.0
+offset_bottom = 547.0
+theme_override_font_sizes/font_size = 45
+text = "host"
+
+[node name="CloseButton" type="Button" parent="Control" unique_id=1418470884]
+layout_mode = 0
+offset_left = 1017.0
+offset_top = 439.0
+offset_right = 1351.0
+offset_bottom = 547.0
+theme_override_font_sizes/font_size = 45
+text = "close"

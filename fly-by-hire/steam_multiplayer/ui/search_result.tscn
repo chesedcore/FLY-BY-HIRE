@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://60d3wugl6ols"]
+
+[ext_resource type="Script" uid="uid://brjhd26oi3pai" path="res://steam_multiplayer/ui/steam_lobby_search_query_ui.gd" id="1_1cgfn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbeyk"]
+bg_color = Color(0.050000012, 0.050000012, 0.050000012, 1)
+
+[node name="SearchResult" type="PanelContainer" unique_id=504658710 node_paths=PackedStringArray("lobby_name_label", "lobby_id_label", "host_label", "join_button")]
+custom_minimum_size = Vector2(0, 120)
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_vbeyk")
+script = ExtResource("1_1cgfn")
+lobby_name_label = NodePath("MarginContainer/HBoxContainer/LobbyNameLabel")
+lobby_id_label = NodePath("MarginContainer/HBoxContainer/LobbyIDLabel")
+host_label = NodePath("MarginContainer/HBoxContainer/HostLabel")
+join_button = NodePath("MarginContainer/HBoxContainer/JoinButton")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1442869660]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1880839418]
+layout_mode = 2
+theme_override_constants/separation = 30
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="LobbyNameLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=1698468676]
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 32
+text = "my_balls_hurt"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/HBoxContainer" unique_id=791658014]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 10
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="LobbyIDLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=2096299928]
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 32
+text = "676767676767676767"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="VSeparator2" type="VSeparator" parent="MarginContainer/HBoxContainer" unique_id=1740996787]
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="HostLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=18270365]
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 32
+text = "Hosted by john gamer"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Dummy" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1088661028]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="JoinButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=264176824]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_font_sizes/font_size = 48
+text = "join"
+metadata/_smooth_scroll_default_mouse_filter_set = true

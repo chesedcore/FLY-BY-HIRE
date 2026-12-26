@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cict61v371hih"]
+
+[ext_resource type="Script" uid="uid://dhyjsfo6i1578" path="res://steam_multiplayer/lobby_handler.gd" id="1_hfq0q"]
+
+[node name="LobbyHandler" type="Control" unique_id=512784151 node_paths=PackedStringArray("host_button", "join_button", "exit_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hfq0q")
+host_button = NodePath("HBoxContainer/HostButton")
+join_button = NodePath("HBoxContainer/JoinButton")
+exit_button = NodePath("HBoxContainer/ExitButton")
+metadata/_edit_lock_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=870993277]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -157.0
+offset_top = -170.0
+offset_right = 157.0
+offset_bottom = -107.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="HostButton" type="Button" parent="HBoxContainer" unique_id=1443820263]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Host"
+metadata/_edit_lock_ = true
+
+[node name="JoinButton" type="Button" parent="HBoxContainer" unique_id=2082383740]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Join"
+metadata/_edit_lock_ = true
+
+[node name="ExitButton" type="Button" parent="HBoxContainer" unique_id=1223791999]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Exit"
+metadata/_edit_lock_ = true
