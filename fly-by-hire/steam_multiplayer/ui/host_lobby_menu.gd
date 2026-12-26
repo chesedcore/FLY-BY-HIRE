@@ -1,4 +1,4 @@
-class_name HostLobbyMenu extends PanelContainer
+class_name SteamLobbyHostMenu extends PanelContainer
 
 signal requested_host_lobby(params: Params)
 
@@ -9,8 +9,8 @@ signal requested_host_lobby(params: Params)
 @export var host_button: Button
 @export var close_button: Button
 
-static func make(lobby_handler: LobbyHandler) -> HostLobbyMenu {
-	var this := load("res://steam_multiplayer/ui/host_lobby_menu.tscn").instantiate() as HostLobbyMenu
+static func make(lobby_handler: LobbyHandler) -> SteamLobbyHostMenu {
+	var this := load("res://steam_multiplayer/ui/host_lobby_menu.tscn").instantiate() as SteamLobbyHostMenu
 	lobby_handler.add_child(this)
 	this.requested_host_lobby.connect(|p| lobby_handler.created_lobby_params = p)
 	return this

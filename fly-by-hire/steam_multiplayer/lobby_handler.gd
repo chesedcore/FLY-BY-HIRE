@@ -4,7 +4,7 @@ const PREFIX_DESCRIPTOR = "FBH_TEST_LOBBY_NAME"
 
 signal lobby_joined(id: int)
 
-var created_lobby_params: HostLobbyMenu.Params
+var created_lobby_params: SteamLobbyHostMenu.Params
 
 @export var host_button: Button
 @export var join_button: Button
@@ -13,7 +13,8 @@ var created_lobby_params: HostLobbyMenu.Params
 func _ready() -> void {
 	Steam.lobby_joined.connect(_on_lobby_joined)
 	Steam.lobby_created.connect(_on_lobby_created)
-	host_button.pressed.connect(|| HostLobbyMenu.make(self))
+	host_button.pressed.connect(|| SteamLobbyHostMenu.make(self))
+	join_button.pressed.connect(|| SteamLobbyJoinMenu.make(self))
 }
 
 @warning_ignore("unused_parameter")

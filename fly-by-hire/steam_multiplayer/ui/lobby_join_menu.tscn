@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cj4gharpkrprd"]
 
+[ext_resource type="Script" uid="uid://eq1kde57juwg" path="res://steam_multiplayer/ui/lobby_join_menu.gd" id="1_6364i"]
 [ext_resource type="Script" uid="uid://bgqglerkcylxx" path="res://addons/SmoothScroll/smooth_scroll_container.gd" id="1_vbeyk"]
 [ext_resource type="Script" uid="uid://b7h0k2h2qwlqv" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="2_6364i"]
-[ext_resource type="PackedScene" uid="uid://60d3wugl6ols" path="res://steam_multiplayer/ui/search_result.tscn" id="3_6364i"]
 
 [sub_resource type="Resource" id="Resource_ja0fw"]
 script = ExtResource("2_6364i")
@@ -10,13 +10,18 @@ script = ExtResource("2_6364i")
 [sub_resource type="Resource" id="Resource_3bdhv"]
 script = ExtResource("2_6364i")
 
-[node name="LobbyJoinMenu" type="Control" unique_id=1608252610]
+[node name="LobbyJoinMenu" type="Control" unique_id=1608252610 node_paths=PackedStringArray("result_container", "search_queries", "search_button", "back_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6364i")
+result_container = NodePath("PanelContainer/MarginContainer/Content/SmoothScrollContainer/ResultContainer")
+search_queries = NodePath("PanelContainer/MarginContainer/Content/Search/SearchQueries")
+search_button = NodePath("PanelContainer/MarginContainer/Content/Search/SearchButton")
+back_button = NodePath("PanelContainer/MarginContainer/Content/Search/BackButton")
 metadata/_edit_lock_ = true
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=898812193]
@@ -55,12 +60,19 @@ theme_override_font_sizes/font_size = 36
 text = "Awesome Incredible Lobby"
 placeholder_text = "lobby name..."
 
-[node name="SearchBar" type="Button" parent="PanelContainer/MarginContainer/Content/Search" unique_id=1319356919]
+[node name="SearchButton" type="Button" parent="PanelContainer/MarginContainer/Content/Search" unique_id=1319356919]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 theme_override_font_sizes/font_size = 40
 text = "search"
+
+[node name="BackButton" type="Button" parent="PanelContainer/MarginContainer/Content/Search" unique_id=1154778460]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme_override_font_sizes/font_size = 40
+text = "back"
 
 [node name="SmoothScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/Content" unique_id=402239227]
 layout_mode = 2
@@ -70,11 +82,8 @@ wheel_scroll_damper = SubResource("Resource_ja0fw")
 dragging_scroll_damper = SubResource("Resource_3bdhv")
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/Content/SmoothScrollContainer" unique_id=1283462332]
+[node name="ResultContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/Content/SmoothScrollContainer" unique_id=1283462332]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="SearchResult" parent="PanelContainer/MarginContainer/Content/SmoothScrollContainer/VBoxContainer" unique_id=504658710 instance=ExtResource("3_6364i")]
-layout_mode = 2

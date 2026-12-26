@@ -37,12 +37,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="VSeparator" type="VSeparator" parent="MarginContainer/HBoxContainer" unique_id=791658014]
-layout_mode = 2
-mouse_filter = 1
-theme_override_constants/separation = 10
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
 [node name="LobbyIDLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=2096299928]
 layout_mode = 2
 mouse_filter = 1
@@ -52,11 +46,6 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="VSeparator2" type="VSeparator" parent="MarginContainer/HBoxContainer" unique_id=1740996787]
-layout_mode = 2
-mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="HostLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=18270365]
