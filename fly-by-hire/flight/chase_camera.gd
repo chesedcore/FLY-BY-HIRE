@@ -1,6 +1,6 @@
 class_name ChaseCamera extends Camera3D
 
-@export var target: Airplane
+@export var target: Aircraft
 
 @export_subgroup("Framing")
 @export var offset := Vector3(0.0, 2.2, 6.5)

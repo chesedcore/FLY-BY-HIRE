@@ -1,4 +1,4 @@
-trait ExtAirplane
+trait ExtAircraft
 
 func local_forward() -> Vector3
 func local_up() -> Vector3

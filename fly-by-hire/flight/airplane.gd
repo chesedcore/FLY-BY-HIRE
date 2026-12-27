@@ -1,4 +1,4 @@
-class_name Airplane extends CharacterBody3D
+class_name Aircraft extends CharacterBody3D
 
 enum State {
 	GROUNDED,
