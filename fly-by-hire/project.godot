@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="FLY-BY-HIRE"
-run/main_scene="uid://cict61v371hih"
+run/main_scene="uid://b6m5vgvmgh4o1"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 SteamNetworkingSignalBus="*uid://c63xpxbshpch2"
+Game="*uid://ynkhxl6btrkg"
 
 [debug]
 

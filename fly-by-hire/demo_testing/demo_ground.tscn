@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cc3s2y8ijxvtt" path="res://steam_multiplayer/steamworks.gd" id="1_mrhla"]
 [ext_resource type="Script" uid="uid://b8xy2114musqk" path="res://demo_testing/demo_world.gd" id="1_wb2wu"]
-[ext_resource type="Script" uid="uid://dn1ujqw82rc1p" path="res://demo_testing/allied_spawn_container.gd" id="3_htbf8"]
+[ext_resource type="Script" uid="uid://dn1ujqw82rc1p" path="res://demo_testing/spawn_container.gd" id="3_htbf8"]
 [ext_resource type="Script" uid="uid://dg060io1tubhq" path="res://demo_testing/spawn_marker.gd" id="3_w60c5"]
 [ext_resource type="Script" uid="uid://dddnttt35iigb" path="res://demo_testing/debug_ui.gd" id="4_w60c5"]
 

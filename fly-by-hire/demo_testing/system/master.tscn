@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6m5vgvmgh4o1"]
+
+[ext_resource type="PackedScene" uid="uid://cict61v371hih" path="res://steam_multiplayer/ui/lobby_handler.tscn" id="1_gb2ax"]
+[ext_resource type="Script" uid="uid://dcnpgvi2yaw1v" path="res://demo_testing/system/master.gd" id="1_oobpj"]
+
+[node name="Master" type="Control" unique_id=1718832794 node_paths=PackedStringArray("content")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oobpj")
+content = NodePath("Content")
+
+[node name="Content" type="Control" parent="." unique_id=1980933659]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LobbyHandler" parent="Content" unique_id=512784151 instance=ExtResource("1_gb2ax")]
+layout_mode = 1
