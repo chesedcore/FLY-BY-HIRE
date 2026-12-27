@@ -67,6 +67,6 @@ func _build_allied_aircraft_from_data(params: Dictionary) -> Node {
 func _spawn_allied_aircraft(id: int) -> void {
 	var found_marker := allied_spawn_marker_container.get_first_unoccupied_spawn_marker().unwrap()
 	#thanks godot
-	var aircraft := multiplayer_spawner.spawn( {&"id": id, &"position": found_marker.position })
+	var aircraft := multiplayer_spawner.spawn( {&"auth_id": id, &"position": found_marker.position })
 	found_marker.occupy(aircraft)
 } 
