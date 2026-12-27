@@ -14,9 +14,12 @@ script = ExtResource("1_oobpj")
 content = NodePath("Content")
 
 [node name="Content" type="Control" parent="." unique_id=1980933659]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="LobbyHandler" parent="Content" unique_id=512784151 instance=ExtResource("1_gb2ax")]
 layout_mode = 1
