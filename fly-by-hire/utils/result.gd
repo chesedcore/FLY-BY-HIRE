@@ -5,6 +5,7 @@ var _ok_value: T
 var _error_value: E
 var _is_ok := false
 
+##forms a successful result.
 static func ok[A, B] (val: A) -> Result[A, B] {
 	var res: Result[A, B] = Result.new()
 	res._ok_value = val
@@ -12,6 +13,7 @@ static func ok[A, B] (val: A) -> Result[A, B] {
 	return res
 }
 
+##forms a failed result.
 static func err[A, B](err_val: B) -> Result[A, B] {
 	var res: Result[A, B] = Result.new()
 	res._error_value = err_val
@@ -19,20 +21,24 @@ static func err[A, B](err_val: B) -> Result[A, B] {
 	return res
 }
 
+##forms a successful result with no input.
 static func success[A, B]() -> Result[A, B] {
 	return Result.ok::[A, B](null)
 }
 
+##true if this result was successful.
 func is_ok() -> bool {
 	return _is_ok
 }
 
+##true if this result failed.
 func is_err() -> bool {
 	return not _is_ok
 }
 
+##get the T (success) held. if E (error) instead, crash with a custom error message.
 func expect(msg: String) -> T {
-	if self.is_ok() {
+	if is_ok() {
 		return _ok_value
 	}
 
@@ -41,8 +47,9 @@ func expect(msg: String) -> T {
 	return _ok_value
 }
 
+##get the T (success) held. if E (error) instead, crash.
 func unwrap() -> T {
-	if self.is_ok() {
+	if is_ok() {
 		return _ok_value
 	}
 
@@ -51,6 +58,7 @@ func unwrap() -> T {
 	return _ok_value
 }
 
+##get the E (error) held. if T (success) instead, crash with a custom error message.
 func expect_err(msg: String) -> E {
 	if self.is_err() {
 		return _error_value
@@ -61,6 +69,7 @@ func expect_err(msg: String) -> E {
 	return _error_value
 }
 
+##get the E (error) held. if T (success) instead, crash.
 func unwrap_err() -> E {
 	if self.is_err() {
 		return _error_value
@@ -71,6 +80,7 @@ func unwrap_err() -> E {
 	return _error_value
 }
 
+##get the T (success) held. if E, get the default value supplied instead.
 func unwrap_or(default: T) -> T {
 	if self.is_ok() {
 		return _ok_value
@@ -79,16 +89,18 @@ func unwrap_or(default: T) -> T {
 	return default
 }
 
+##get the T (success) held. if E (error) instead, results in undefined behaviour.
 func unwrap_unchecked() -> T {
 	return _ok_value
 }
 
+##get the E (error) held. if T (success) instead, results in undefined behaviour.
 func unwrap_err_unchecked() -> E {
 	return _error_value
 }
 
-##type unsafe! make sure op takes nothing and returns Res[U, E]
-func also[U](op: Callable) -> Result[U, E] {
+##returns the result of the closure if this result was successful.
+func also[U](op: Callable[] -> Result[U, E]) -> Result[U, E] {
 	if self.is_err() {
 		return Result.err(_error_value)
 	}
@@ -96,8 +108,8 @@ func also[U](op: Callable) -> Result[U, E] {
 	return op.call()
 }
 
-##type unsafe!! make sure op takes nothing and returns U
-func also_transform[U](op: Callable) -> Result[U, E] {
+##runs the closure if the result was successful, wrapping its output into a Result[U, E].
+func also_transform[U](op: Callable[] -> U) -> Result[U, E] {
 	if self.is_err() {
 		return Result.err(_error_value)
 	}
@@ -105,8 +117,8 @@ func also_transform[U](op: Callable) -> Result[U, E] {
 	return Result.ok::[U, E](op.call())
 }
 
-##type unsafe!! make sure the callable accepts T and returns Result[U, E]
-func and_then[U](op: Callable) -> Result[U, E] {
+##returns the result the closure if the result was successful, routing the T (success) into the closure.
+func and_then[U](op: Callable[T] -> Result[U, E]) -> Result[U, E] {
 	if self.is_err() {
 		return Result.err(_error_value)
 	}
@@ -114,7 +126,7 @@ func and_then[U](op: Callable) -> Result[U, E] {
 	return op.call(_ok_value)
 }
 
-##type unsafe!!! make sure the callable accepts E and returns Result[T, U]
+##returns the result of the closure if the result failed, routing the E (error) into the closure.
 func or_else[U](op: Callable) -> Result[T, U] {
 	if self.is_ok() {
 		return Result.ok(_ok_value)
@@ -123,8 +135,8 @@ func or_else[U](op: Callable) -> Result[T, U] {
 	return op.call(_error_value)
 }
 
-##type unsafe!! make sure op takes nothing and returns U
-func else_transform[U](op: Callable) -> Result[T, U] {
+##runs the closure, wrapping its output into a Result[T, U] if this result was E (error).
+func else_transform[U](op: Callable[] -> U) -> Result[T, U] {
 	if self.is_ok() {
 		return Result.ok::[T, U](_ok_value)
 	}
@@ -132,6 +144,7 @@ func else_transform[U](op: Callable) -> Result[T, U] {
 	return Result.err::[T, U](op.call())
 }
 
+##turns this result into an option, turning ok(T) into some(T), and err(E) into none.
 func into_option() -> Option[T] {
 	if self.is_err() {
 		return Option.none()
@@ -140,6 +153,7 @@ func into_option() -> Option[T] {
 	return Option.some(_ok_value)
 }
 
+##turns this result into an option, turning ok(T) into some(U), and err(E) into none.
 func into_mapped_option[U](val: U) -> Option[U] {
 	if self.is_err() {
 		return Option.none()
