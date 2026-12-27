@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cc3s2y8ijxvtt" path="res://steam_multiplayer/steamworks.gd" id="1_mrhla"]
 [ext_resource type="Script" uid="uid://b8xy2114musqk" path="res://demo_testing/demo_world.gd" id="1_wb2wu"]
+[ext_resource type="Script" uid="uid://dn1ujqw82rc1p" path="res://demo_testing/allied_spawn_container.gd" id="3_htbf8"]
+[ext_resource type="Script" uid="uid://dg060io1tubhq" path="res://demo_testing/spawn_marker.gd" id="3_w60c5"]
 [ext_resource type="Script" uid="uid://dddnttt35iigb" path="res://demo_testing/debug_ui.gd" id="4_w60c5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wo3fm"]
@@ -52,9 +54,27 @@ mesh = SubResource("PlaneMesh_4cppu")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=678898917]
 shape = SubResource("ConcavePolygonShape3D_w60c5")
 
-[node name="AlliedAircraft" type="Node3D" parent="." unique_id=997417509]
+[node name="AlliedSpawnContainer" type="Node3D" parent="." unique_id=997417509]
+script = ExtResource("3_htbf8")
 
-[node name="Marker3D" type="Marker3D" parent="AlliedAircraft" unique_id=1153238738]
+[node name="AlliedSpawnMarker" type="Marker3D" parent="AlliedSpawnContainer" unique_id=1935784735]
+script = ExtResource("3_w60c5")
+metadata/_custom_type_script = "uid://dg060io1tubhq"
+
+[node name="AlliedSpawnMarker2" type="Marker3D" parent="AlliedSpawnContainer" unique_id=130023742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+script = ExtResource("3_w60c5")
+metadata/_custom_type_script = "uid://dg060io1tubhq"
+
+[node name="AlliedSpawnMarker3" type="Marker3D" parent="AlliedSpawnContainer" unique_id=1334635444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+script = ExtResource("3_w60c5")
+metadata/_custom_type_script = "uid://dg060io1tubhq"
+
+[node name="AlliedSpawnMarker4" type="Marker3D" parent="AlliedSpawnContainer" unique_id=194789338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+script = ExtResource("3_w60c5")
+metadata/_custom_type_script = "uid://dg060io1tubhq"
 
 [node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label", "username_label")]
 script = ExtResource("4_w60c5")
