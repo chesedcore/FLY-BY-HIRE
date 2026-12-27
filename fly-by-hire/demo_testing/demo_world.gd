@@ -21,3 +21,7 @@ static func as_client(p_host_steam_id: int) -> Self {
 func is_host() -> bool {
 	return host_steam_id == self_steam_id
 }
+
+func _ready() -> void {
+	print("joined as host" if is_host() else "joined as client")
+}
