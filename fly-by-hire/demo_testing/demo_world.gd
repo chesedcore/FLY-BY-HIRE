@@ -4,6 +4,9 @@ const Self = DemoWorld
 var host_steam_id: int
 var self_steam_id: int
 
+@export var multiplayer_spawner: MultiplayerSpawner
+@export var allied_spawn_marker_container: SpawnContainer
+
 static func as_host() -> Self {
 	var this := load("res://demo_testing/demo_ground.tscn").instantiate() as DemoWorld
 	this.self_steam_id = Steam.getSteamID()
@@ -26,10 +29,12 @@ func _ready() -> void {
 	print("joined as host" if is_host() else "joined as client")
 	
 	setup_multiplayer()
+	if is_host(): _spawn_allied_aircraft(1)
 }
 
-
 func setup_multiplayer() -> void {
+	multiplayer_spawner.spawn_function = _build_allied_aircraft_from_data
+	
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.connection_failed.connect(|| printerr("Couldn't reach the host!"))
 	
@@ -47,4 +52,20 @@ func setup_multiplayer() -> void {
 
 func _on_peer_connected(id: int) -> void {
 	print_rich("[color=white]connected to peer %d" % id)
+	if is_host(): _spawn_allied_aircraft(id)
 }
+
+func _build_allied_aircraft_from_data(params: AircraftSpawnData) -> Aircraft {
+	var auth_id: int = params.auth_id
+	var spawn_position: Vector3 = params.position
+	var plane := load("res://flight/aircraft.tscn").instantiate() as Aircraft
+	plane.position = spawn_position
+	plane.set_multiplayer_authority(auth_id)
+	return plane
+}
+
+func _spawn_allied_aircraft(id: int) -> void {
+	var found_marker := allied_spawn_marker_container.get_first_unoccupied_spawn_marker().unwrap()
+	var aircraft := multiplayer_spawner.spawn(AircraftSpawnData.from(id, found_marker.position))
+	found_marker.occupy(aircraft)
+} 

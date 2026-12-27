@@ -33,8 +33,13 @@ size = Vector2(10000, 10000)
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_w60c5"]
 data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 0, 5000, -5000, 0, -5000, 5000, 0, -5000)
 
-[node name="World" type="Node3D" unique_id=441599183]
+[node name="World" type="Node3D" unique_id=441599183 node_paths=PackedStringArray("multiplayer_spawner", "allied_spawn_marker_container")]
 script = ExtResource("1_wb2wu")
+multiplayer_spawner = NodePath("MultiplayerSpawner")
+allied_spawn_marker_container = NodePath("AlliedSpawnMarkerContainer")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=247754603]
+spawn_path = NodePath("../AlliedAircraftContainer")
 
 [node name="Steamworks" type="Node" parent="." unique_id=1053429901]
 script = ExtResource("1_mrhla")
@@ -54,24 +59,24 @@ mesh = SubResource("PlaneMesh_4cppu")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=678898917]
 shape = SubResource("ConcavePolygonShape3D_w60c5")
 
-[node name="AlliedSpawnContainer" type="Node3D" parent="." unique_id=997417509]
+[node name="AlliedSpawnMarkerContainer" type="Node3D" parent="." unique_id=997417509]
 script = ExtResource("3_htbf8")
 
-[node name="AlliedSpawnMarker" type="Marker3D" parent="AlliedSpawnContainer" unique_id=1935784735]
+[node name="AlliedSpawnMarker" type="Marker3D" parent="AlliedSpawnMarkerContainer" unique_id=1935784735]
 script = ExtResource("3_w60c5")
 metadata/_custom_type_script = "uid://dg060io1tubhq"
 
-[node name="AlliedSpawnMarker2" type="Marker3D" parent="AlliedSpawnContainer" unique_id=130023742]
+[node name="AlliedSpawnMarker2" type="Marker3D" parent="AlliedSpawnMarkerContainer" unique_id=130023742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 script = ExtResource("3_w60c5")
 metadata/_custom_type_script = "uid://dg060io1tubhq"
 
-[node name="AlliedSpawnMarker3" type="Marker3D" parent="AlliedSpawnContainer" unique_id=1334635444]
+[node name="AlliedSpawnMarker3" type="Marker3D" parent="AlliedSpawnMarkerContainer" unique_id=1334635444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 script = ExtResource("3_w60c5")
 metadata/_custom_type_script = "uid://dg060io1tubhq"
 
-[node name="AlliedSpawnMarker4" type="Marker3D" parent="AlliedSpawnContainer" unique_id=194789338]
+[node name="AlliedSpawnMarker4" type="Marker3D" parent="AlliedSpawnMarkerContainer" unique_id=194789338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 script = ExtResource("3_w60c5")
 metadata/_custom_type_script = "uid://dg060io1tubhq"

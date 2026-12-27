@@ -32,6 +32,7 @@ func is_grounded() -> bool {
 }
 
 func _physics_process(delta: float) -> void {
+	if not is_multiplayer_authority(): return #someone else's aircraft
 	_handle_input()
 	apply_movement_model()
 	apply_gravity(delta)
