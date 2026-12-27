@@ -76,6 +76,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 script = ExtResource("3_w60c5")
 metadata/_custom_type_script = "uid://dg060io1tubhq"
 
+[node name="AlliedAircraftContainer" type="Node3D" parent="." unique_id=1643212411]
+
 [node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label", "username_label")]
 script = ExtResource("4_w60c5")
 thrust_label = NodePath("ThrustLabel")
