@@ -6,7 +6,9 @@ enum State {
 }
 
 var state := State.GROUNDED
+
 @export var flight_model: FlightModel
+@export var camera_3d: ChaseCamera
 
 
 var current_forward_thrust: float
@@ -21,6 +23,7 @@ var is_air_braking: bool
 
 func _ready() -> void {
 	assert(flight_model, "No flight model inserted!!")
+	camera_3d.current = is_multiplayer_authority()
 }
 
 func is_flying() -> bool {

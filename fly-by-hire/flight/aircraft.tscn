@@ -20,9 +20,10 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Aircraft" type="CharacterBody3D" unique_id=211589195]
+[node name="Aircraft" type="CharacterBody3D" unique_id=211589195 node_paths=PackedStringArray("camera_3d")]
 script = ExtResource("1_pkm3q")
 flight_model = SubResource("Resource_1uot7")
+camera_3d = NodePath("Camera3D")
 
 [node name="berkut" parent="." unique_id=728364472 instance=ExtResource("3_saoxc")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
