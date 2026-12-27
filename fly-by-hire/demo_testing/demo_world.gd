@@ -55,7 +55,7 @@ func _on_peer_connected(id: int) -> void {
 	if is_host(): _spawn_allied_aircraft(id)
 }
 
-func _build_allied_aircraft_from_data(params: AircraftSpawnData) -> Aircraft {
+func _build_allied_aircraft_from_data(params: Dictionary) -> Node {
 	var auth_id: int = params.auth_id
 	var spawn_position: Vector3 = params.position
 	var plane := load("res://flight/aircraft.tscn").instantiate() as Aircraft
@@ -66,6 +66,7 @@ func _build_allied_aircraft_from_data(params: AircraftSpawnData) -> Aircraft {
 
 func _spawn_allied_aircraft(id: int) -> void {
 	var found_marker := allied_spawn_marker_container.get_first_unoccupied_spawn_marker().unwrap()
-	var aircraft := multiplayer_spawner.spawn(AircraftSpawnData.from(id, found_marker.position))
+	#thanks godot
+	var aircraft := multiplayer_spawner.spawn( {&"id": id, &"position": found_marker.position })
 	found_marker.occupy(aircraft)
 } 
