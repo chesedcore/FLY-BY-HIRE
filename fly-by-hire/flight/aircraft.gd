@@ -272,3 +272,11 @@ func air_control_authority() -> float {
 	var stall_scale := lerpf(1.0, flight_model.stall_control_unfuckedness_factor, stall_severity())
 	return speed_scale * stall_scale
 }
+
+func get_speed_kmph() -> float {
+	return Utils.mps_to_kmph(get_real_velocity().length())
+}
+
+func get_altitude() -> float {
+	return global_position.y
+}

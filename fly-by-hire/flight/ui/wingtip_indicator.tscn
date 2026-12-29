@@ -5,9 +5,9 @@
 [node name="AltWingtipR" type="Control" unique_id=1813248922 node_paths=PackedStringArray("num")]
 clip_contents = true
 layout_mode = 3
-anchor_left = 0.6723958
+anchor_left = 0.6578125
 anchor_top = 0.5083333
-anchor_right = 0.72447914
+anchor_right = 0.7390625
 anchor_bottom = 0.58518517
 offset_transform_enabled = true
 script = ExtResource("1_4ethf")
