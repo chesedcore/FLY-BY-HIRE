@@ -45,8 +45,8 @@ shake_frequency = 0.0
 [node name="MarkerContainer" type="Node3D" parent="." unique_id=1921500257]
 metadata/_edit_lock_ = true
 
-[node name="WingtipR" type="Marker3D" parent="MarkerContainer" unique_id=549867062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4261965, 1.2275835, 2.6006048)
-
 [node name="WingtipL" type="Marker3D" parent="MarkerContainer" unique_id=2054635485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.426, 1.228, 2.601)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.426, 1.228, 2.838)
+
+[node name="WingtipR" type="Marker3D" parent="MarkerContainer" unique_id=549867062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4261965, 1.2275835, 2.8383267)

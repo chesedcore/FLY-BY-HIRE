@@ -2,47 +2,45 @@
 
 [ext_resource type="Script" uid="uid://bqi23t8hor0ye" path="res://flight/ui/wingtip_marker.gd" id="1_4ethf"]
 
-[node name="AltWingtipR" type="Control" unique_id=1813248922 node_paths=PackedStringArray("num")]
-clip_contents = true
-layout_mode = 3
-anchor_left = 0.6578125
-anchor_top = 0.5083333
-anchor_right = 0.7390625
-anchor_bottom = 0.58518517
-offset_transform_enabled = true
+[node name="AltWingtipR" type="Node2D" unique_id=417047637 node_paths=PackedStringArray("num", "label")]
 script = ExtResource("1_4ethf")
 num = NodePath("Num")
+label = NodePath("Label")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="RichTextLabel" parent="." unique_id=728381127]
-layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.5301205
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 44.0
 grow_horizontal = 2
-theme_override_font_sizes/normal_font_size = 36
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/normal_font_size = 28
 text = "ALT"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Num" type="RichTextLabel" parent="." unique_id=1368568074]
-layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.4698795
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.4698795
+offset_left = -34.0
+offset_top = -44.0
+offset_right = 34.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/outline_size = 2
 theme_override_font_sizes/normal_font_size = 36
 text = "0"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [exposed path="Label"]
 [exposed path="Num"]

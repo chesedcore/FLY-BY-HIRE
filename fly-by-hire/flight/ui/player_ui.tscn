@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://bslc5drhflxw0" path="res://flight/ui/ui.gd" id="1_xoqr7"]
 [ext_resource type="PackedScene" uid="uid://chuooqffvg64" path="res://flight/ui/wingtip_indicator.tscn" id="2_rcsi5"]
 
+[sub_resource type="GDScript" id="GDScript_rcsi5"]
+resource_name = "unhide_on_ready"
+script/source = "extends ColorRect
+
+func _ready() -> void { show() }
+"
+
 [sub_resource type="Environment" id="Environment_w60c5"]
 background_mode = 3
 background_canvas_max_layer = 2
@@ -11,12 +18,14 @@ glow_enabled = true
 [node name="PlayerUI" type="CanvasLayer" unique_id=632035006]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1967875949]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+script = SubResource("GDScript_rcsi5")
 metadata/_edit_lock_ = true
 
 [node name="UI" type="Control" parent="." unique_id=249043271 node_paths=PackedStringArray("alt_wingtip", "spd_wingtip")]
@@ -33,16 +42,24 @@ spd_wingtip = NodePath("SpdWingtip")
 metadata/_edit_lock_ = true
 
 [node name="SpdWingtip" parent="UI" unique_id=1813248922 instance=ExtResource("2_rcsi5")]
-layout_mode = 1
-anchor_left = 0.23385416
-anchor_right = 0.2859375
+position = Vector2(455, 587)
 side_to_stick_to = 1
 
 [node name="Label" parent="UI/SpdWingtip" index="0" unique_id=728381127]
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
 text = "SPD"
 
+[node name="Num" parent="UI/SpdWingtip" index="1" unique_id=1368568074]
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+
 [node name="AltWingtip" parent="UI" unique_id=1386201151 instance=ExtResource("2_rcsi5")]
-layout_mode = 1
+position = Vector2(1476, 587)
+
+[node name="Label" parent="UI/AltWingtip" index="0" unique_id=728381127]
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+
+[node name="Num" parent="UI/AltWingtip" index="1" unique_id=1368568074]
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
 
 [node name="Glow" type="WorldEnvironment" parent="." unique_id=398849896]
 environment = SubResource("Environment_w60c5")
