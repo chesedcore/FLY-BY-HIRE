@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dbs6pada3gnk6"]
+
+[ext_resource type="Script" uid="uid://bya5glus0rppt" path="res://src/util/morphine/morphine_example.gd" id="1_v1fk0"]
+
+[node name="MorphineExample" type="Node2D" unique_id=56926529]
+script = ExtResource("1_v1fk0")

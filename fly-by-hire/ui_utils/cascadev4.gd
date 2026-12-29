@@ -1,4 +1,40 @@
-class_name CascadeV3 extends Control
+@tool
+class_name CascadeV4 extends Control
+
+#######toolscript bs
+@export_tool_button("Preview In") var preview_in_btn: Callable = _preview.bind(true)
+@export_tool_button("Preview Out") var preview_out_btn: Callable = _preview.bind(false)
+@export_tool_button("Restore") var restore_btn: Callable = _restore
+
+var _ghost: CascadeV4
+
+func _preview(going_in: bool) -> void {
+	_restore()
+	_ghost = duplicate() as CascadeV4
+	get_parent().add_child(_ghost, false, Node.INTERNAL_MODE_BACK)
+	RenderingServer.canvas_item_set_visible(get_canvas_item(), false)
+	
+	_ghost._initialise()
+	if going_in {
+		_ghost._reset_state()
+		_ghost.cascade_in()
+	} else {
+		_ghost.cascade_out()
+	}
+}
+
+func _restore() -> void {
+	if not is_instance_valid(_ghost): return
+	_ghost.free()
+	_ghost = null
+	RenderingServer.canvas_item_set_visible(get_canvas_item(), visible)
+}
+
+func _notification(what: int) -> void {
+	if what == NOTIFICATION_EDITOR_PRE_SAVE: _restore()
+}
+
+#######
 
 signal cascade_in_chain_started
 signal cascade_in_chain_finished
@@ -29,16 +65,20 @@ func _get_nodes_in_map() -> Array[Node]:
 
 func _save_position(node: Node) -> void:
 	if _should_use_offsets_instead_for(node):
+		@warning_ignore("unsafe_property_access")
 		_node_to_position_map[node] = node.offset_transform_position
 		return
 	
+	@warning_ignore("unsafe_property_access")
 	_node_to_position_map[node] = node.position
 
 func _save_scale(node: Node) -> void:
 	if _should_use_offsets_instead_for(node):
+		@warning_ignore("unsafe_property_access")
 		_node_to_scale_map[node] = node.offset_transform_scale
 		return
 	
+	@warning_ignore("unsafe_property_access")
 	_node_to_scale_map[node] = node.scale
 
 func _implements_transform_trait(node: Node) -> bool:
@@ -58,16 +98,20 @@ func _should_use_offsets_instead_for(node: Node) -> bool:
 
 func _set_scale_for(node: Node, target_scale: Vector2) -> void:
 	if _should_use_offsets_instead_for(node):
+		@warning_ignore("unsafe_property_access")
 		node.offset_transform_scale = target_scale
 		return
 	
+	@warning_ignore("unsafe_property_access")
 	node.scale = target_scale
 
 func _set_pos_for(node: Node, target_pos: Vector2) -> void:
 	if _should_use_offsets_instead_for(node):
+		@warning_ignore("unsafe_property_access")
 		node.offset_transform_position = target_pos
 		return
 	
+	@warning_ignore("unsafe_property_access")
 	node.position = target_pos
 
 func _reset_state() -> void:
@@ -118,6 +162,7 @@ func _subtween_hitzone_out(node: Node) -> Tween:
 	t.tween_property(node, pos_key, target_pos, maxf(tween_in_time * 0.7, 0.3))
 	t.tween_property(node, scale_key, Vector2(-2, 0), maxf(tween_in_time * 0.7, 0.3))
 	t.chain().tween_callback(cascade_out_finished_for_node.emit.bind(node))
+	@warning_ignore("unsafe_property_access")
 	t.chain().tween_callback(node.hide)
 	return t
 
@@ -178,6 +223,7 @@ func stop() -> void:
 	top_level_t.kill()
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
 	if wait_a_frame: await get_tree().process_frame
 	_initialise()
 	_reset_state()
