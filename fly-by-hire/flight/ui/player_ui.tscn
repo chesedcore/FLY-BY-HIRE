@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cw55jhhqebvbw"]
+
+[ext_resource type="Script" uid="uid://bslc5drhflxw0" path="res://flight/ui/ui.gd" id="1_xoqr7"]
+
+[sub_resource type="Environment" id="Environment_w60c5"]
+background_mode = 3
+background_canvas_max_layer = 2
+glow_enabled = true
+
+[node name="PlayerUI" type="CanvasLayer" unique_id=632035006]
+
+[node name="UI" type="Control" parent="." unique_id=249043271]
+modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xoqr7")
+metadata/_edit_lock_ = true
+
+[node name="WingtipMarker" type="Control" parent="UI" unique_id=2144764216]
+anchors_preset = 0
+offset_left = 290.0
+offset_top = 491.0
+offset_right = 551.0
+offset_bottom = 570.0
+
+[node name="Altitude" type="RichTextLabel" parent="UI/WingtipMarker" unique_id=167489100]
+layout_mode = 0
+offset_left = -151.0
+offset_right = 386.0
+offset_bottom = 44.0
+theme_override_font_sizes/normal_font_size = 90
+text = "ALTITUDE"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Glow" type="WorldEnvironment" parent="." unique_id=398849896]
+environment = SubResource("Environment_w60c5")
+
+[exposed path="UI"]

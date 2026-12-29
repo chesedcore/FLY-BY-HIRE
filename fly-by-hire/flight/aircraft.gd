@@ -10,6 +10,9 @@ var state := State.GROUNDED
 @export var flight_model: FlightModel
 @export var camera_3d: ChaseCamera
 
+@export_subgroup("Markers")
+@export var wingtip_r: Marker3D
+@export var wingtip_l: Marker3D
 
 var current_forward_thrust: float
 var current_yaw_rate: float

@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://ce8wrg66ngbll"]
+
+[ext_resource type="Script" uid="uid://dddnttt35iigb" path="res://demo_testing/debug_ui.gd" id="1_h0ho8"]
+
+[node name="DebugUI" type="CanvasLayer" unique_id=1712704212 node_paths=PackedStringArray("thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label", "username_label")]
+script = ExtResource("1_h0ho8")
+thrust_label = NodePath("ThrustLabel")
+speed_label = NodePath("SpeedLabel")
+brake_label = NodePath("BrakeLabel")
+yaw_label = NodePath("YawLabel")
+pitch_label = NodePath("PitchLabel")
+angle_label = NodePath("AngleLabel")
+username_label = NodePath("UsernameLabel")
+
+[node name="ThrustLabel" type="RichTextLabel" parent="." unique_id=2002387402]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Thrust:"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedLabel" type="RichTextLabel" parent="." unique_id=2036380888]
+offset_left = -1.0
+offset_top = 38.0
+offset_right = 109.0
+offset_bottom = 83.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Speed:"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BrakeLabel" type="RichTextLabel" parent="." unique_id=1001668797]
+offset_left = -1.0
+offset_top = 78.0
+offset_right = 109.0
+offset_bottom = 123.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Brakes:"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="YawLabel" type="RichTextLabel" parent="." unique_id=1040748438]
+offset_left = 3.0
+offset_top = 117.0
+offset_right = 118.0
+offset_bottom = 162.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Yaw:"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="PitchLabel" type="RichTextLabel" parent="." unique_id=1979955783]
+offset_left = 3.0
+offset_top = 157.0
+offset_right = 118.0
+offset_bottom = 202.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Pitch:"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="AngleLabel" type="RichTextLabel" parent="." unique_id=1689647296]
+offset_left = 3.0
+offset_top = 198.0
+offset_right = 118.0
+offset_bottom = 243.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Angle:"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="UsernameLabel" type="RichTextLabel" parent="." unique_id=875495911]
+offset_left = 2.0
+offset_top = 237.0
+offset_right = 117.0
+offset_bottom = 282.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Username: "
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

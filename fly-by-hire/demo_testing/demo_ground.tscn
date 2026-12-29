@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bjmosf1gta4xx"]
 
-[ext_resource type="Script" uid="uid://cc3s2y8ijxvtt" path="res://steam_multiplayer/steamworks.gd" id="1_mrhla"]
 [ext_resource type="Script" uid="uid://b8xy2114musqk" path="res://demo_testing/demo_world.gd" id="1_wb2wu"]
 [ext_resource type="Script" uid="uid://dn1ujqw82rc1p" path="res://demo_testing/spawn_container.gd" id="3_htbf8"]
 [ext_resource type="Script" uid="uid://dg060io1tubhq" path="res://demo_testing/spawn_marker.gd" id="3_w60c5"]
-[ext_resource type="Script" uid="uid://dddnttt35iigb" path="res://demo_testing/debug_ui.gd" id="4_w60c5"]
+[ext_resource type="PackedScene" uid="uid://cw55jhhqebvbw" path="res://flight/ui/player_ui.tscn" id="4_w60c5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wo3fm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -33,19 +32,15 @@ size = Vector2(10000, 10000)
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_w60c5"]
 data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 0, 5000, -5000, 0, -5000, 5000, 0, -5000)
 
-[node name="World" type="Node3D" unique_id=441599183 node_paths=PackedStringArray("multiplayer_spawner", "allied_spawn_marker_container", "debug_ui")]
+[node name="World" type="Node3D" unique_id=441599183 node_paths=PackedStringArray("multiplayer_spawner", "allied_spawn_marker_container")]
 script = ExtResource("1_wb2wu")
 multiplayer_spawner = NodePath("MultiplayerSpawner")
 allied_spawn_marker_container = NodePath("AlliedSpawnMarkerContainer")
-debug_ui = NodePath("DebugUI")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=247754603]
 spawn_path = NodePath("../AlliedAircraftContainer")
 
-[node name="Steamworks" type="Node" parent="." unique_id=1053429901]
-script = ExtResource("1_mrhla")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1479211373]
+[node name="Sky" type="WorldEnvironment" parent="." unique_id=1479211373]
 environment = SubResource("Environment_wb2wu")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1250437500]
@@ -84,94 +79,22 @@ metadata/_custom_type_script = "uid://dg060io1tubhq"
 
 [node name="AlliedAircraftContainer" type="Node3D" parent="." unique_id=1643212411]
 
-[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1886549725 node_paths=PackedStringArray("thrust_label", "speed_label", "brake_label", "yaw_label", "pitch_label", "angle_label", "username_label")]
-script = ExtResource("4_w60c5")
-thrust_label = NodePath("ThrustLabel")
-speed_label = NodePath("SpeedLabel")
-brake_label = NodePath("BrakeLabel")
-yaw_label = NodePath("YawLabel")
-pitch_label = NodePath("PitchLabel")
-angle_label = NodePath("AngleLabel")
-username_label = NodePath("UsernameLabel")
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=927166924]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+metadata/_edit_lock_ = true
 
-[node name="ThrustLabel" type="RichTextLabel" parent="DebugUI" unique_id=770344173]
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_font_sizes/normal_font_size = 32
-text = "Thrust:"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=871594912]
+disable_3d = true
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+use_hdr_2d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
 
-[node name="SpeedLabel" type="RichTextLabel" parent="DebugUI" unique_id=1003408804]
-offset_left = -1.0
-offset_top = 38.0
-offset_right = 109.0
-offset_bottom = 83.0
-theme_override_font_sizes/normal_font_size = 32
-text = "Speed:"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BrakeLabel" type="RichTextLabel" parent="DebugUI" unique_id=347091846]
-offset_left = -1.0
-offset_top = 78.0
-offset_right = 109.0
-offset_bottom = 123.0
-theme_override_font_sizes/normal_font_size = 32
-text = "Brakes:"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="YawLabel" type="RichTextLabel" parent="DebugUI" unique_id=134503348]
-offset_left = -2.0
-offset_top = 113.0
-offset_right = 113.0
-offset_bottom = 158.0
-theme_override_font_sizes/normal_font_size = 32
-text = "Yaw:"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PitchLabel" type="RichTextLabel" parent="DebugUI" unique_id=1679193840]
-offset_left = 3.0
-offset_top = 157.0
-offset_right = 118.0
-offset_bottom = 202.0
-theme_override_font_sizes/normal_font_size = 32
-text = "Pitch:"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="AngleLabel" type="RichTextLabel" parent="DebugUI" unique_id=2040810788]
-offset_left = 3.0
-offset_top = 198.0
-offset_right = 118.0
-offset_bottom = 243.0
-theme_override_font_sizes/normal_font_size = 32
-text = "Angle:"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="UsernameLabel" type="RichTextLabel" parent="DebugUI" unique_id=790593171]
-offset_left = 2.0
-offset_top = 237.0
-offset_right = 117.0
-offset_bottom = 282.0
-theme_override_font_sizes/normal_font_size = 32
-text = "Username: "
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="PlayerUI" parent="SubViewportContainer/SubViewport" unique_id=632035006 instance=ExtResource("4_w60c5")]

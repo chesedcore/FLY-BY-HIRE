@@ -41,6 +41,7 @@ enabled=PackedStringArray("res://addons/SmoothScroll/plugin.cfg", "res://addons/
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom_font="uid://doopctv6t54hp"
 
 [input]
 
@@ -230,6 +231,7 @@ editor/scope_style=1
 
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+viewport/hdr_2d=true
 
 [steam]
 
