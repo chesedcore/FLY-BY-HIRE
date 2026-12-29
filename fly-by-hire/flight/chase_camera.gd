@@ -35,7 +35,8 @@ class_name ChaseCamera extends Camera3D
 
 var _lead: Quaternion
 var _view: Quaternion
-var _prev_view: Quaternion
+var _lag := Quaternion.IDENTITY
+var _prev_lag := Quaternion.IDENTITY
 var _look := Vector2.ZERO
 var _speed: float
 var _boost: float
@@ -54,7 +55,8 @@ func _ready() -> void {
 func snap() -> void {
 	_view = target.global_basis.get_rotation_quaternion()
 	_lead = _view
-	_prev_view = _view
+	_lag = Quaternion.IDENTITY
+	_prev_lag = _view
 	_speed = target.velocity.length()
 	_boost = 0.0
 	_brake = 0.0
@@ -63,8 +65,10 @@ func snap() -> void {
 }
 
 func _physics_process(delta: float) -> void {
-	_prev_view = _view
-	_update_rotation(target.global_basis.get_rotation_quaternion(), delta)
+	var rotation_now := target.global_basis.get_rotation_quaternion()
+	_prev_lag = _lag
+	_update_rotation(rotation_now, delta)
+	_lag = rotation_now.inverse() * _view
 }
 
 func _process(delta: float) -> void {
@@ -125,15 +129,17 @@ func _update_look(delta: float) -> void {
 }
 
 func _place(anchor: Vector3, delta: float) -> void {
-	var orbit := Basis(_prev_view.slerp(_view, Engine.get_physics_interpolation_fraction()))
+	var plane_rotation := target.get_global_transform_interpolated().basis.get_rotation_quaternion()
+	var lag := _prev_lag.slerp(_lag, Engine.get_physics_interpolation_fraction())
+	var orbit := Basis(plane_rotation * lag)
 	orbit *= Basis(Vector3.UP, -_look.x * deg_to_rad(look_max_yaw_degrees))
 	orbit *= Basis(Vector3.RIGHT, -_look.y * deg_to_rad(look_max_pitch_degrees))
-
+	
 	var distance := offset.z + _boost * boost_pullback - _brake * brake_push_in
 	var eye := anchor + orbit * Vector3(offset.x, offset.y, distance)
 	var facing := orbit * Basis(Vector3.RIGHT, deg_to_rad(tilt_degrees)) * _shake(delta)
 	global_transform = Transform3D(facing, eye)
-
+	
 	var speed_t := smoothstep(fov_low_speed, fov_high_speed, _speed)
 	fov = lerpf(base_fov, max_fov, speed_t) + _boost * boost_fov_kick
 }
