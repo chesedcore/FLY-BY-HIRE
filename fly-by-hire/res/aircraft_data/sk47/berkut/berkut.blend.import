@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bc32ouaxu7ctn"
-path="res://.godot/imported/berkut.blend-bca70c595f5e6ccf0dbd4cdfa8399adb.scn"
+path="res://.godot/imported/berkut.blend-6c5b3cd2d0fe7d35229d6c3f3eb77411.scn"
 
 [deps]
 
-source_file="res://berkut/berkut.blend"
-dest_files=["res://.godot/imported/berkut.blend-bca70c595f5e6ccf0dbd4cdfa8399adb.scn"]
+source_file="res://res/aircraft_data/sk47/berkut/berkut.blend"
+dest_files=["res://.godot/imported/berkut.blend-6c5b3cd2d0fe7d35229d6c3f3eb77411.scn"]
 
 [params]
 

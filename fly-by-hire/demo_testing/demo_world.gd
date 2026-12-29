@@ -60,7 +60,7 @@ func _on_peer_connected(id: int) -> void {
 func _build_allied_aircraft_from_data(params: Dictionary) -> Node {
 	var auth_id: int = params.auth_id
 	var spawn_position: Vector3 = params.position
-	var plane := load("res://flight/aircraft.tscn").instantiate() as Aircraft
+	var plane := &"Sk-47".into_aircraft().unwrap()
 	plane.position = spawn_position
 	plane.set_multiplayer_authority(auth_id)
 	if auth_id == multiplayer.get_unique_id(): setup_ui(plane)
