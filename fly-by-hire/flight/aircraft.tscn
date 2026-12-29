@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://garrn7yxtwjj" path="res://flight/flight_model.gd" id="2_tjnrc"]
 [ext_resource type="PackedScene" uid="uid://bc32ouaxu7ctn" path="res://berkut/berkut.blend" id="3_saoxc"]
 [ext_resource type="Script" uid="uid://bs41p48n5rqx1" path="res://flight/chase_camera.gd" id="4_xwxjs"]
+[ext_resource type="PackedScene" uid="uid://beqd2agwttm4" path="res://steam_multiplayer/multiplayer_synchronizer.tscn" id="5_tjnrc"]
 
 [sub_resource type="Resource" id="Resource_1uot7"]
 script = ExtResource("2_tjnrc")
@@ -11,14 +12,6 @@ metadata/_custom_type_script = "uid://garrn7yxtwjj"
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qtocw"]
 points = PackedVector3Array(-0.9054149, 0.081160605, -2.4851186, 1.8961966, 0.35225376, -0.40620407, 0.17881618, 0.53302974, 2.66658, -1.5381926, 1.3464508, -2.846989, 1.5346624, 1.3464508, -2.846989, -1.8997269, 0.26193655, -0.40620407, 0.26910686, -0.009298146, -2.7563798, 0.17881618, 0.1714778, 2.2141004, -0.09205579, 0.89429855, 1.4909257, 1.5346624, 1.3464508, -2.2144237, -1.5381926, 1.3464508, -2.2144237, -0.09205579, 0.53302974, 2.8477983, 0.9018846, 0.081160605, -2.4851186, -1.4475304, 1.0750744, -2.9375982, 1.5346624, 1.1655333, -2.9375982, -0.08353639, -0.031393394, -1.7640512, 1.8961966, 0.26193655, -0.40620407, -0.18234645, 0.1714778, 2.2141004, -1.8997269, 0.35225376, -0.40620407, -1.8997269, 0.35225376, -0.85811734, 1.8961966, 0.35225376, -0.85811734, -0.27263713, -0.009298146, -2.7563798, 0.07984668, -0.03011659, -1.760699, -0.18234645, 0.26193655, 2.5759706, 0.088525526, 0.89429855, 1.4909257, 0.088525526, 0.53302974, 2.8477983, -1.4475304, 1.2558504, -2.9375982, 0.90646726, 0.21044882, -2.6881592, -0.90948206, 0.21068321, -2.686659, 0.99685323, 0.2071637, -2.542277, 0.088525526, 0.6233469, 2.5759706, -0.09205579, 0.6233469, 2.5759706)
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pkm3q"]
-properties/0/path = NodePath(".:position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-properties/1/path = NodePath(".:rotation")
-properties/1/spawn = true
-properties/1/replication_mode = 1
 
 [node name="Aircraft" type="CharacterBody3D" unique_id=211589195 node_paths=PackedStringArray("camera_3d")]
 script = ExtResource("1_pkm3q")
@@ -38,6 +31,8 @@ fov = 80.0
 script = ExtResource("4_xwxjs")
 target = NodePath("..")
 boost_pullback = 0.5
+boost_shake_degrees = 0.0
+stall_shake_degrees = 0.0
+shake_frequency = 0.0
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=579209548]
-replication_config = SubResource("SceneReplicationConfig_pkm3q")
+[node name="MultiplayerSynchronizer" parent="." unique_id=312473246 instance=ExtResource("5_tjnrc")]

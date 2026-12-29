@@ -35,6 +35,7 @@ class_name ChaseCamera extends Camera3D
 
 var _lead: Quaternion
 var _view: Quaternion
+var _prev_view: Quaternion
 var _look := Vector2.ZERO
 var _speed: float
 var _boost: float
@@ -53,6 +54,7 @@ func _ready() -> void {
 func snap() -> void {
 	_view = target.global_basis.get_rotation_quaternion()
 	_lead = _view
+	_prev_view = _view
 	_speed = target.velocity.length()
 	_boost = 0.0
 	_brake = 0.0
@@ -60,9 +62,13 @@ func snap() -> void {
 	_place(target.global_position, 0.0)
 }
 
+func _physics_process(delta: float) -> void {
+	_prev_view = _view
+	_update_rotation(target.global_basis.get_rotation_quaternion(), delta)
+}
+
 func _process(delta: float) -> void {
 	var plane := target.get_global_transform_interpolated()
-	_update_rotation(plane.basis.get_rotation_quaternion(), delta)
 	_update_effects(delta)
 	_update_look(delta)
 	_place(plane.origin, delta)
@@ -119,7 +125,7 @@ func _update_look(delta: float) -> void {
 }
 
 func _place(anchor: Vector3, delta: float) -> void {
-	var orbit := Basis(_view)
+	var orbit := Basis(_prev_view.slerp(_view, Engine.get_physics_interpolation_fraction()))
 	orbit *= Basis(Vector3.UP, -_look.x * deg_to_rad(look_max_yaw_degrees))
 	orbit *= Basis(Vector3.RIGHT, -_look.y * deg_to_rad(look_max_pitch_degrees))
 
