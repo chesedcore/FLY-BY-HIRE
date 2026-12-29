@@ -76,5 +76,5 @@ func _spawn_allied_aircraft(id: int) -> void {
 
 func setup_ui(plane: Aircraft) -> void {
 	if debug_ui: debug_ui.set_debug_target(plane)
-	ui._target_plane = plane
+	ui.setup_with_player_aircraft(plane)
 }
