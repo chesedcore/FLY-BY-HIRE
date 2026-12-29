@@ -6,6 +6,7 @@ var self_steam_id: int
 
 @export var multiplayer_spawner: MultiplayerSpawner
 @export var allied_spawn_marker_container: SpawnContainer
+@export var debug_ui: DebugUI
 
 static func as_host() -> Self {
 	var this := load("res://demo_testing/demo_ground.tscn").instantiate() as DemoWorld
@@ -61,12 +62,13 @@ func _build_allied_aircraft_from_data(params: Dictionary) -> Node {
 	var plane := load("res://flight/aircraft.tscn").instantiate() as Aircraft
 	plane.position = spawn_position
 	plane.set_multiplayer_authority(auth_id)
+	if auth_id == multiplayer.get_unique_id(): debug_ui.set_debug_target(plane)
 	return plane
 }
 
 func _spawn_allied_aircraft(id: int) -> void {
 	var found_marker := allied_spawn_marker_container.get_first_unoccupied_spawn_marker().unwrap()
 	#thanks godot
-	var aircraft := multiplayer_spawner.spawn( {&"auth_id": id, &"position": found_marker.position })
+	var aircraft := multiplayer_spawner.spawn({ &"auth_id": id, &"position": found_marker.position })
 	found_marker.occupy(aircraft)
 } 

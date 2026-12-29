@@ -9,6 +9,10 @@ class_name DebugUI extends CanvasLayer
 @export var angle_label: RichTextLabel
 @export var username_label: RichTextLabel
 
+func set_debug_target(target: Aircraft) -> void {
+	debug_target = target
+}
+
 func _physics_process(_delta: float) -> void {
 	username_label.text = "Username: " + Steam.getPersonaName()
 	if not debug_target: return

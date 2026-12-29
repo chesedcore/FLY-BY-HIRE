@@ -33,10 +33,11 @@ size = Vector2(10000, 10000)
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_w60c5"]
 data = PackedVector3Array(5000, 0, 5000, -5000, 0, 5000, 5000, 0, -5000, -5000, 0, 5000, -5000, 0, -5000, 5000, 0, -5000)
 
-[node name="World" type="Node3D" unique_id=441599183 node_paths=PackedStringArray("multiplayer_spawner", "allied_spawn_marker_container")]
+[node name="World" type="Node3D" unique_id=441599183 node_paths=PackedStringArray("multiplayer_spawner", "allied_spawn_marker_container", "debug_ui")]
 script = ExtResource("1_wb2wu")
 multiplayer_spawner = NodePath("MultiplayerSpawner")
 allied_spawn_marker_container = NodePath("AlliedSpawnMarkerContainer")
+debug_ui = NodePath("DebugUI")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=247754603]
 spawn_path = NodePath("../AlliedAircraftContainer")

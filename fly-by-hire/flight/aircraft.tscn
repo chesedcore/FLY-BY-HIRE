@@ -37,25 +37,7 @@ transform = Transform3D(1, 0, 0, 0, 0.97437006, 0.22495104, 0, -0.22495104, 0.97
 fov = 80.0
 script = ExtResource("4_xwxjs")
 target = NodePath("..")
-offset = null
-tilt_degrees = null
-aim_follow_rate = null
-roll_follow_rate = null
-effect_follow_rate = null
-fov_low_speed = null
-fov_high_speed = null
-base_fov = null
-max_fov = null
 boost_pullback = 0.5
-boost_fov_kick = null
-brake_push_in = null
-boost_shake_degrees = null
-stall_shake_degrees = null
-shake_frequency = null
-look_max_yaw_degrees = null
-look_max_pitch_degrees = null
-look_deadzone = null
-look_follow_rate = null
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=579209548]
 replication_config = SubResource("SceneReplicationConfig_pkm3q")
