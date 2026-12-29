@@ -8,6 +8,7 @@ enum State {
 var state := State.GROUNDED
 
 @export var flight_model: FlightModel
+@export var data: AircraftData
 @export var camera_3d: ChaseCamera
 
 @export_subgroup("Markers")

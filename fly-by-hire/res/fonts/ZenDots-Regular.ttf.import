@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://doopctv6t54hp"
-path="res://.godot/imported/ZenDots-Regular.ttf-5e877b9e1f0748b9ff5be9bfc25ae65e.fontdata"
+path="res://.godot/imported/ZenDots-Regular.ttf-2c02ea191acfce97ab71c96621e1b4ec.fontdata"
 
 [deps]
 
-source_file="res://res/ZenDots-Regular.ttf"
-dest_files=["res://.godot/imported/ZenDots-Regular.ttf-5e877b9e1f0748b9ff5be9bfc25ae65e.fontdata"]
+source_file="res://res/fonts/ZenDots-Regular.ttf"
+dest_files=["res://.godot/imported/ZenDots-Regular.ttf-2c02ea191acfce97ab71c96621e1b4ec.fontdata"]
 
 [params]
 

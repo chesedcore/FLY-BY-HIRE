@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AircraftData" format=3 uid="uid://bj1pkb3pefymd"]
+
+[ext_resource type="Script" uid="uid://cge0ojbyxdyi5" path="res://flight/aircraft_data.gd" id="1_a4gsl"]
+
+[resource]
+script = ExtResource("1_a4gsl")
+name = "Sk-47"
+description = "Test"
+metadata/_custom_type_script = "uid://cge0ojbyxdyi5"

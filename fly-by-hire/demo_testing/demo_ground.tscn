@@ -39,7 +39,7 @@ blend_mode = 1
 script = ExtResource("1_wb2wu")
 multiplayer_spawner = NodePath("MultiplayerSpawner")
 allied_spawn_marker_container = NodePath("AlliedSpawnMarkerContainer")
-ui = NodePath("SubViewportContainer/SubViewport/PlayerUI/UI")
+ui = NodePath("UIViewport/View/PlayerUI/UI")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=247754603]
 spawn_path = NodePath("../AlliedAircraftContainer")
@@ -83,7 +83,7 @@ metadata/_custom_type_script = "uid://dg060io1tubhq"
 
 [node name="AlliedAircraftContainer" type="Node3D" parent="." unique_id=1643212411]
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=927166924]
+[node name="UIViewport" type="SubViewportContainer" parent="." unique_id=927166924]
 material = SubResource("CanvasItemMaterial_w60c5")
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,11 +93,11 @@ grow_vertical = 2
 stretch = true
 metadata/_edit_lock_ = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=871594912]
+[node name="View" type="SubViewport" parent="UIViewport" unique_id=871594912]
 own_world_3d = true
 handle_input_locally = false
 use_hdr_2d = true
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="PlayerUI" parent="SubViewportContainer/SubViewport" unique_id=632035006 instance=ExtResource("4_w60c5")]
+[node name="PlayerUI" parent="UIViewport/View" unique_id=632035006 instance=ExtResource("4_w60c5")]
