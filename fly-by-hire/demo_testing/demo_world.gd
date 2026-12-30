@@ -32,6 +32,12 @@ func _ready() -> void {
 	
 	setup_multiplayer()
 	if is_host(): _spawn_allied_aircraft(1)
+	
+	_spawn_dummy()
+}
+
+func _spawn_dummy() -> void {
+	_spawn_allied_aircraft(67)
 }
 
 func setup_multiplayer() -> void {
