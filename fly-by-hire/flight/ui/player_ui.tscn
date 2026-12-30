@@ -18,7 +18,6 @@ glow_enabled = true
 [node name="PlayerUI" type="CanvasLayer" unique_id=632035006]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1967875949]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -28,7 +27,7 @@ color = Color(0, 0, 0, 1)
 script = SubResource("GDScript_rcsi5")
 metadata/_edit_lock_ = true
 
-[node name="UI" type="Control" parent="." unique_id=249043271 node_paths=PackedStringArray("alt_wingtip", "spd_wingtip")]
+[node name="UI" type="Control" parent="." unique_id=249043271 node_paths=PackedStringArray("alt_wingtip", "spd_wingtip", "iff_container")]
 modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
 layout_mode = 3
 anchors_preset = 15
@@ -39,6 +38,7 @@ grow_vertical = 2
 script = ExtResource("1_xoqr7")
 alt_wingtip = NodePath("AltWingtip")
 spd_wingtip = NodePath("SpdWingtip")
+iff_container = NodePath("IFFContainer")
 metadata/_edit_lock_ = true
 
 [node name="SpdWingtip" parent="UI" unique_id=1813248922 instance=ExtResource("2_rcsi5")]
@@ -60,6 +60,15 @@ theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
 
 [node name="Num" parent="UI/AltWingtip" index="1" unique_id=1368568074]
 theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+
+[node name="IFFContainer" type="Control" parent="UI" unique_id=824674351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="Glow" type="WorldEnvironment" parent="." unique_id=398849896]
 environment = SubResource("Environment_w60c5")

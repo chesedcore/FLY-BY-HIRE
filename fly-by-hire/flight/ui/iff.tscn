@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://t4alqnhmde8b"]
 
+[ext_resource type="Script" uid="uid://ceqb86a8mf5mh" path="res://flight/ui/iff_marker.gd" id="1_1uawv"]
 [ext_resource type="Script" uid="uid://bv0ifphmd12rx" path="res://utils/morphine/morphnode2d.gd" id="1_gv6vn"]
 [ext_resource type="Script" uid="uid://d32tcw1v0wbil" path="res://flight/ui/morphable_arcs_container.gd" id="1_lnnj5"]
 [ext_resource type="Script" uid="uid://b1m7r2vqw77q2" path="res://flight/ui/circle.gd" id="2_pu1at"]
 [ext_resource type="Script" uid="uid://kqyf5v5l3qsq" path="res://flight/ui/angle.gd" id="3_e1ngj"]
 
 [node name="IFF" type="Node2D" unique_id=1270670988]
+script = ExtResource("1_1uawv")
 
 [node name="MorphableArcsContainer" type="Control" parent="." unique_id=1399276881 node_paths=PackedStringArray("arcs")]
-modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+modulate = Color(1.353256, 1.353256, 1.353256, 1)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_lnnj5")
@@ -23,8 +25,9 @@ visible = false
 
 [node name="Circle" type="Node2D" parent="MorphableArcsContainer/MorphableArc/Arc" unique_id=1139462355]
 script = ExtResource("2_pu1at")
+radius = 30.0
 span_angle_degrees = 60.0
-width = 7.0
+width = 3.0
 metadata/_custom_type_script = "uid://b1m7r2vqw77q2"
 
 [node name="Angle" type="Node2D" parent="MorphableArcsContainer/MorphableArc" unique_id=625950455]
@@ -47,8 +50,9 @@ visible = false
 
 [node name="Circle" type="Node2D" parent="MorphableArcsContainer/MorphableArc2/Arc" unique_id=1960030131]
 script = ExtResource("2_pu1at")
+radius = 30.0
 span_angle_degrees = 60.0
-width = 7.0
+width = 3.0
 metadata/_custom_type_script = "uid://b1m7r2vqw77q2"
 
 [node name="Angle" type="Node2D" parent="MorphableArcsContainer/MorphableArc2" unique_id=296736050]
@@ -71,8 +75,9 @@ visible = false
 
 [node name="Circle" type="Node2D" parent="MorphableArcsContainer/MorphableArc3/Arc" unique_id=1539206192]
 script = ExtResource("2_pu1at")
+radius = 30.0
 span_angle_degrees = 60.0
-width = 7.0
+width = 3.0
 metadata/_custom_type_script = "uid://b1m7r2vqw77q2"
 
 [node name="Angle" type="Node2D" parent="MorphableArcsContainer/MorphableArc3" unique_id=299150191]
@@ -84,5 +89,3 @@ script = ExtResource("3_e1ngj")
 facing_degrees = 30.0
 width = 2.0
 metadata/_custom_type_script = "uid://kqyf5v5l3qsq"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=345043977]

@@ -10,14 +10,14 @@ var self_steam_id: int
 @export var ui: UI
 
 static func as_host() -> Self {
-	var this := load("res://demo_testing/demo_ground.tscn").instantiate() as DemoWorld
+	var this := load("res://demo_testing/demo_ground.tscn").instantiate() as Self
 	this.self_steam_id = Steam.getSteamID()
 	this.host_steam_id = this.self_steam_id
 	return this
 }
 
 static func as_client(p_host_steam_id: int) -> Self {
-	var this := load("res://demo_testing/demo_ground.tscn").instantiate() as DemoWorld
+	var this := load("res://demo_testing/demo_ground.tscn").instantiate() as Self
 	this.self_steam_id = Steam.getSteamID()
 	this.host_steam_id = p_host_steam_id
 	return this
@@ -32,8 +32,7 @@ func _ready() -> void {
 	
 	setup_multiplayer()
 	if is_host(): _spawn_allied_aircraft(1)
-	
-	_spawn_dummy()
+	if is_host(): _spawn_dummy()
 }
 
 func _spawn_dummy() -> void {
@@ -69,7 +68,9 @@ func _build_allied_aircraft_from_data(params: Dictionary) -> Node {
 	var plane := &"Sk-47".into_aircraft().unwrap()
 	plane.position = spawn_position
 	plane.set_multiplayer_authority(auth_id)
-	if auth_id == multiplayer.get_unique_id(): setup_ui(plane)
+	if auth_id == multiplayer.get_unique_id() { 
+		setup_ui(plane)
+	} else: ui.start_tracking_ally(plane)
 	return plane
 }
 

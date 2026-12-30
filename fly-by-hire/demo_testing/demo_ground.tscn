@@ -110,7 +110,6 @@ render_target_update_mode = 4
 [node name="PlayerUI" parent="UIViewport/View" unique_id=632035006 instance=ExtResource("4_w60c5")]
 
 [node name="PostProc" type="CanvasLayer" parent="." unique_id=1393383102]
-visible = false
 
 [node name="Dock" type="Control" parent="PostProc" unique_id=657805282]
 layout_mode = 3

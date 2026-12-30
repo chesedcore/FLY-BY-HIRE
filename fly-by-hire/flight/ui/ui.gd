@@ -4,6 +4,7 @@ var target_plane: Aircraft
 
 @export var alt_wingtip: WingtipIndicator
 @export var spd_wingtip: WingtipIndicator
+@export var iff_container: Control
 
 func setup_with_player_aircraft(aircraft: Aircraft) -> void {
 	target_plane = aircraft
@@ -23,4 +24,8 @@ func _draw() -> void {
 	if not target_plane: return
 	draw_circle(target_plane.wingtip_l.screen_position(), 6.0, Color.RED)
 	draw_circle(target_plane.wingtip_r.screen_position(), 6.0, Color.GREEN)
+}
+
+func start_tracking_ally(ally: Aircraft) -> void {
+	iff_container.add_child(IFFMarker.which_tracks(ally))
 }
